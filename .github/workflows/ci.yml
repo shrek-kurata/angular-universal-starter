@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '12'
+          cache: 'npm'
+      - run: npm install
+      - run: npm run lint
+      - run: npm run format:check
+
+  test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '12'
+          cache: 'npm'
+      - run: npm install
+      - run: npm run test:ci
+
+  build:
+    name: Build
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '12'
+          cache: 'npm'
+      - run: npm install
+      - run: npm run build:prod
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-browser
+          path: dist/
+          retention-days: 7
+
+  build-universal:
+    name: Universal Build & SSR Tests
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '12'
+          cache: 'npm'
+      - run: npm install
+      - run: npm run build:universal
+      - run: npm run generate:prerender
+      - run: npm run test:ssr
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-universal
+          path: |
+            dist/
+            dist-server/
+            static/
+            server.js
+          retention-days: 7
+
+  docker-ssr:
+    name: Docker SSR Build
+    needs: [build-universal]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.ssr
+          push: false
+          tags: angular-universal-starter:ssr-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  docker-csr:
+    name: Docker CSR Build
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.csr
+          push: false
+          tags: angular-universal-starter:csr-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

@@ -28,6 +28,7 @@
     "test:ssr:server": "cross-env TEST=true node server.js",
     "test:ssr:script": "node ./node_modules/npm-delay 2000 && ts-mocha test/*.spec.ts test/exit.ts --timeout 15000",
     "lint": "ng lint",
+    "lint:eslint": "eslint \"src/**/*.ts\"",
     "e2e": "ng e2e",
     "build:prerender": "npm run build:universal && npm run generate:prerender",
     "generate:prerender": "node prerender.js",

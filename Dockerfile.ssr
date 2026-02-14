@@ -1,4 +1,4 @@
-FROM node:10-alpine as buildContainer
+FROM node:12-alpine as buildContainer
 WORKDIR /app
 COPY ./package.json ./package-lock.json /app/
 RUN npm install
@@ -7,9 +7,13 @@ RUN npm run build:universal
 RUN npm run generate:prerender
 RUN npm run test:ssr
 
-FROM node:8-alpine
+FROM node:12-alpine
 
 WORKDIR /app
+
+# Run as non-root user for security
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+
 # Copy dependency definitions
 COPY --from=buildContainer /app/package.json /app
 COPY --from=buildContainer /app/server.js /app
@@ -19,8 +23,18 @@ COPY --from=buildContainer /app/dist /app/dist
 COPY --from=buildContainer /app/static /app/static
 COPY --from=buildContainer /app/dist-server /app/dist-server
 
+# Install only production dependencies
+RUN npm install --production && npm cache clean --force
+
+# Switch to non-root user
+USER appuser
+
 # Expose the port the app runs in
 EXPOSE 4000
 
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:4000/ || exit 1
+
 # Serve the app
-CMD ["npm", "run", "server"]
+CMD ["node", "server.js"]
