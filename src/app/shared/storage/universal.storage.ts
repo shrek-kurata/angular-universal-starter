@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CookieService } from '@gorniv/ngx-universal';
+import { CookieService } from '@shared/services/cookie.service';
 
 @Injectable()
 export class UniversalStorage implements Storage {

@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { TransferState } from '@angular/platform-browser';
+import { TransferState } from '@angular/core';
 
 import { TranslateLoader, TranslateModule, MissingTranslationHandler } from '@ngx-translate/core';
 

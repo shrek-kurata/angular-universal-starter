@@ -1,4 +1,4 @@
-import { makeStateKey, StateKey, TransferState } from '@angular/platform-browser';
+import { makeStateKey, StateKey, TransferState } from '@angular/core';
 
 import { TranslateLoader } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -13,7 +13,7 @@ export class TranslatesServerLoaderService implements TranslateLoader {
   ) {}
 
   public getTranslation(lang: string): Observable<any> {
-    return Observable.create((observer) => {
+    return new Observable((observer) => {
       const jsonData: any = JSON.parse(
         fs.readFileSync(`${this.prefix}/${lang}${this.suffix}`, 'utf8'),
       );

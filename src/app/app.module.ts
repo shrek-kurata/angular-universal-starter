@@ -4,13 +4,11 @@ import { RouterModule } from '@angular/router';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-// libs
-import { CookieService, CookieModule } from '@gorniv/ngx-universal';
-import { TransferHttpCacheModule } from '@nguniversal/common';
 // shared
 import { SharedModule } from '@shared/shared.module';
 import { TranslatesService } from '@shared/translates';
 import { AuthService } from '@shared/services/auth.service';
+import { CookieService } from '@shared/services/cookie.service';
 // components
 import { AppRoutes } from './app.routing';
 import { AppComponent } from './app.component';
@@ -27,13 +25,11 @@ export function initLanguage(translateService: TranslatesService): Function {
 
 @NgModule({
   imports: [
-    BrowserModule.withServerTransition({ appId: 'my-app' }),
-    TransferHttpCacheModule,
+    BrowserModule,
     HttpClientModule,
     RouterModule,
     AppRoutes,
     BrowserAnimationsModule,
-    CookieModule.forRoot(),
     SharedModule.forRoot(),
   ],
   declarations: [AppComponent],

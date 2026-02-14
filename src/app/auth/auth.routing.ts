@@ -1,6 +1,6 @@
 import { Routes, RouterModule } from '@angular/router';
 import { AuthComponent } from './auth.component';
-import { MetaGuard } from '@ngx-meta/core';
+import { MetaGuard } from '@shared/guards/meta.guard';
 
 const authRoutes: Routes = [
   {
@@ -15,11 +15,11 @@ const authRoutes: Routes = [
     children: [
       {
         path: 'login',
-        loadChildren: './components/login/login.module#LoginModule'
+        loadChildren: () => import('./components/login/login.module').then(m => m.LoginModule)
       },
       {
         path: 'registration',
-        loadChildren: './components/registration/registration.module#RegistrationModule',
+        loadChildren: () => import('./components/registration/registration.module').then(m => m.RegistrationModule),
       },
     ],
   },

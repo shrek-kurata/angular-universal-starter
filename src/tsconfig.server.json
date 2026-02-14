@@ -4,15 +4,11 @@
     "outDir": "../out-tsc/app",
     "baseUrl": "./",
     "module": "commonjs",
-    "types": ["node"],
-    "typeRoots": ["../node_modules/@types"]
+    "types": ["node"]
   },
   "exclude": [
     "test.ts",
     "**/*.spec.ts",
     "node_modules"
-  ],
-  "angularCompilerOptions": {
-    "entryModule": "app/app.server.module#AppServerModule"
-  }
+  ]
 }

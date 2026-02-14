@@ -1,12 +1,12 @@
-import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { Injectable, Inject, PLATFORM_ID, Optional } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser, isPlatformServer } from '@angular/common';
-import { REQUEST } from '@nguniversal/express-engine/tokens';
+import { REQUEST } from '@shared/tokens';
 import {
   TranslateService as NGXTranslateService,
   MissingTranslationHandler,
   MissingTranslationHandlerParams,
 } from '@ngx-translate/core';
-import { MetaService } from '@ngx-meta/core';
+import { AppMetaService } from '@shared/services/meta.service';
 import { Observable, of } from 'rxjs';
 
 import { ILang } from './translates.interface';
@@ -24,10 +24,9 @@ export class TranslatesService {
   constructor(
     @Inject(PLATFORM_ID) private _platformId: Object,
     @Inject(DOCUMENT) private _document: any,
-    @Inject(REQUEST) private _request: any,
+    @Optional() @Inject(REQUEST) private _request: any,
     @Inject(NGXTranslateService) private _translate: NGXTranslateService,
-    @Inject(MetaService) private _meta: MetaService,
-    @Inject(REQUEST) private _req: any,
+    @Inject(AppMetaService) private _meta: AppMetaService,
     @Inject(UniversalStorage) private _appStorage: Storage,
   ) {}
 

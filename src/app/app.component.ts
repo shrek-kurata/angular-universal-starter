@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 
-import { MetaService } from '@ngx-meta/core';
+import { AppMetaService } from '@shared/services/meta.service';
 
 @Component({
   selector: 'app-root',
   template: '<router-outlet></router-outlet>',
 })
 export class AppComponent {
-  constructor(private readonly meta: MetaService) {
+  constructor(private readonly meta: AppMetaService) {
     this.meta.setTag('og:title', 'home ctor');
   }
 }
